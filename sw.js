@@ -1,5 +1,5 @@
 // Кэш только этого приложения: чужие (например, drums) не трогаем
-const V='trip27-app-v15';
+const V='trip27-app-v42';
 const FILES=['./','index.html','manifest.json','manifest-en.json','icon-180.png','icon-512.png','icon-32.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>(n.startsWith('trip27-app-')&&n!==V)||n==='trip27-tiles').map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
